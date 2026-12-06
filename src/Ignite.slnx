@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Ignite.Desktop/Ignite.Desktop.csproj" />
+  <Project Path="Ignite.ModelLibrary/Ignite.ModelLibrary.csproj" />
+  <Project Path="Ignite.Models/Ignite.Models.fsproj" />
+  <Project Path="Ignite.ModelHosting/Ignite.ModelHosting.csproj" />
+</Solution>

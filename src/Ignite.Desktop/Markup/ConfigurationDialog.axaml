@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Ignite.Desktop.Views.ConfigurationDialog" Title="Create configuration" Width="460"
+        SizeToContent="Height" CanResize="False" CanMinimize="False" CanMaximize="False"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource DialogBackground}" RequestedThemeVariant="Dark">
+  <StackPanel Margin="25" Spacing="8">
+    <TextBlock Text="Create configuration" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,9"/>
+    <TextBlock Classes="field" Text="Copy settings from"/>
+    <ComboBox x:Name="BasePicker" SelectionChanged="BaseChanged" AutomationProperties.Name="Copy settings from"/>
+    <TextBlock Classes="field" Text="Configuration name" Margin="0,5,0,0"/>
+    <TextBox x:Name="NameBox" MaxLength="64" CornerRadius="9" AutomationProperties.Name="Configuration name"/>
+    <TextBlock Classes="field" Text="Context size in tokens" Margin="0,5,0,0"/>
+    <TextBox x:Name="ContextBox" CornerRadius="9" PlaceholderText="Engine default" AutomationProperties.Name="Context size in tokens"/>
+    <CheckBox x:Name="DraftToggle" Content="Use installed draft explicitly"/>
+    <CheckBox x:Name="CacheToggle" Content="Keep prompt cache on disk"/>
+    <TextBlock Classes="issue" x:Name="Feedback" IsVisible="False"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="9" Margin="0,8,0,0">
+      <Button Content="Cancel" Click="Cancel" IsCancel="True"/>
+      <Button x:Name="CreateButton" Classes="launch" Content="Create" Click="Save" IsDefault="True"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

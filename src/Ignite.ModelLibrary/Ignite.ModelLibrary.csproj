@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Ignite.Models/Ignite.Models.fsproj" />
+    <ProjectReference Include="../Ignite.ModelHosting/Ignite.ModelHosting.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Presets/splash-presets.json" LogicalName="Ignite.ModelLibrary.Presets.splash-presets.json" />
+  </ItemGroup>
+</Project>

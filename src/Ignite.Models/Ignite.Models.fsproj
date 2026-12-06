@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="Profiles/ModelBuild.fs" />
+    <Compile Include="Profiles/LaunchPreset.fs" />
+    <Compile Include="Profiles/LaunchProfile.fs" />
+    <Compile Include="Profiles/LaunchProfileRules.fs" />
+    <Compile Include="Discovery/Storage/ModelFiles.fs" />
+    <Compile Include="Discovery/Storage/ModelMetadataJson.fs" />
+    <Compile Include="Discovery/Storage/ModelStoreLocations.fs" />
+    <Compile Include="Discovery/ModelBuildIdentity.fs" />
+    <Compile Include="Discovery/Formats/WeightShards.fs" />
+    <Compile Include="Discovery/Formats/GgufHeaderReader.fs" />
+    <Compile Include="Discovery/Formats/GgufBuildReader.fs" />
+    <Compile Include="Discovery/Formats/SafeTensorHeaderReader.fs" />
+    <Compile Include="Discovery/Formats/MlxCheckpointReader.fs" />
+    <Compile Include="Discovery/Storage/SplashManifestReader.fs" />
+    <Compile Include="Discovery/ModelCatalog.fs" />
+  </ItemGroup>
+</Project>

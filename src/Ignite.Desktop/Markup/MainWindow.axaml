@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Ignite.Desktop.Controls"
+        xmlns:views="using:Ignite.Desktop.Views"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
+        x:Class="Ignite.Desktop.Views.MainWindow" Title="Ignite" RequestedThemeVariant="Dark"
+        Width="1100" Height="740" MinWidth="560" MinHeight="440"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource WindowBackground}"
+        ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="54">
+  <Grid ClipToBounds="True" Background="{DynamicResource WindowGradient}">
+    <Border IsHitTestVisible="False" Background="{DynamicResource WindowGlow}"/>
+    <controls:NeuralBackdrop x:Name="Network" Height="242" VerticalAlignment="Top" IsHitTestVisible="False"/>
+    <Grid RowDefinitions="58,*">
+      <Grid>
+        <Border Background="Transparent" chrome:WindowDecorationProperties.ElementRole="TitleBar"/>
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+          <Path Width="15" Height="20" Stretch="Fill" Fill="{DynamicResource BrandFlame}" Data="M 11 0 L 12 8 L 16 6 L 15 14 L 11 20 L 6 21 L 2 18 L 0 12 L 5 14 L 5 9 Z"/>
+          <TextBlock Text="Ignite" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Grid>
+      <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Grid x:Name="Body" Margin="58,38,58,36" MaxWidth="1180" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+          <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" Margin="0,0,0,26">
+            <TextBlock x:Name="LibraryTitle" Grid.ColumnSpan="2" Text="Model library" FontSize="52" FontWeight="SemiBold" LetterSpacing="-2.6"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <PathIcon Width="15" Height="15" Foreground="{DynamicResource ModelCountIcon}" Data="M1 3.5L11 2v6L1 9.5z M3.5 10.5l9-1.4v-5h1.5v6.3l-10.5 1.8z"/>
+              <TextBlock x:Name="CountLabel" Classes="muted" Text="Scanning model library…"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+              <Button x:Name="FoldersButton" Content="Add model folder…" Click="ChooseFolder"/>
+              <Button x:Name="RefreshButton" Content="Rescan" Click="Rescan"/>
+            </StackPanel>
+          </Grid>
+          <TextBlock Grid.Row="1" x:Name="MessageLabel" Classes="issue" Margin="0,0,0,10" IsVisible="False"/>
+          <Border Grid.Row="2" x:Name="EmptyPanel" Classes="panel" Padding="28,24" IsVisible="False">
+            <StackPanel Spacing="6"><TextBlock x:Name="EmptyTitle" FontSize="20" FontWeight="SemiBold"/>
+              <TextBlock x:Name="EmptyDetail" Classes="muted" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
+          <StackPanel Grid.Row="3" x:Name="Cards" Spacing="14"/>
+          <views:ConnectionDetails x:Name="Connections" Grid.Row="4" Margin="0,15,0,0"/>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>

@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ignite.Desktop.Views.ConnectionDetails">
+  <Border Classes="panel" Padding="25,19,25,21" Background="{DynamicResource ConnectionPanelFill}">
+    <StackPanel Spacing="13">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="Connection details" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <Button Grid.Column="1" Content="Harness setup" Padding="11,4" FontSize="12">
+          <Button.Flyout>
+            <Flyout Placement="TopEdgeAlignedRight" Opened="SetupOpened" Closed="SetupClosed">
+              <StackPanel Width="328" Spacing="8">
+                <TextBlock Text="Codex CLI" FontSize="16" FontWeight="SemiBold"/>
+                <TextBlock Text="Save the profile as ~/.codex/ignite.config.toml, then run codex --profile ignite." TextWrapping="Wrap" Classes="muted"/>
+                <Button HorizontalAlignment="Left" Content="Copy Codex profile" Click="CopyCodexSetup"/>
+                <Border Classes="rule" Margin="0,6"/>
+                <TextBlock Text="DeepSeek Harness" FontSize="16" FontWeight="SemiBold"/>
+                <TextBlock Text="Start a model, then copy its provider into ~/.dsh/profiles/desktop/cordis.patch.yml under llm-pi-ai → config → providers. Copy it again when the model's context size changes." TextWrapping="Wrap" Classes="muted"/>
+                <Button HorizontalAlignment="Left" Content="Copy DeepSeek provider" Click="CopyDeepSeekSetup"/>
+                <TextBlock x:Name="SetupFeedback" Classes="muted" IsVisible="False" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+              </StackPanel>
+            </Flyout>
+          </Button.Flyout>
+        </Button>
+      </Grid>
+      <Grid ColumnDefinitions="1.25*,*" ColumnSpacing="24">
+        <StackPanel Spacing="3"><TextBlock Classes="field" Text="Base URL"/>
+          <StackPanel Orientation="Horizontal" Spacing="5">
+            <SelectableTextBlock x:Name="Address" FontSize="13" FontFamily="Menlo, Consolas, monospace" VerticalAlignment="Center"/>
+            <Button Classes="copy" Click="CopyAddress" ToolTip.Tip="Copy base URL" AutomationProperties.Name="Copy base URL"><PathIcon Width="13" Height="14" Data="M5 1H14V12H12.6V2.4H5z M2 4H11V15H2z M3.4 5.4V13.6H9.6V5.4z" /></Button>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Spacing="3"><TextBlock Classes="field" Text="Served model"/>
+          <StackPanel Orientation="Horizontal" Spacing="5">
+            <SelectableTextBlock x:Name="AliasLabel" FontSize="13" FontFamily="Menlo, Consolas, monospace" VerticalAlignment="Center"/>
+            <Button Classes="copy" Click="CopyAlias" ToolTip.Tip="Copy served model" AutomationProperties.Name="Copy served model"><PathIcon Width="13" Height="14" Data="M5 1H14V12H12.6V2.4H5z M2 4H11V15H2z M3.4 5.4V13.6H9.6V5.4z"/></Button>
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </Border>
+</UserControl>

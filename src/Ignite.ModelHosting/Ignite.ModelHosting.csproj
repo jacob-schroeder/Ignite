@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Ignite.Models/Ignite.Models.fsproj" />
+  </ItemGroup>
+</Project>

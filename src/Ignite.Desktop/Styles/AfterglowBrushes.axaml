@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="AfterglowInk" Color="#FFF4ED"/>
+  <SolidColorBrush x:Key="AfterglowMuted" Color="#C5B2C0"/>
+  <SolidColorBrush x:Key="AfterglowLine" Color="#544352"/>
+  <LinearGradientBrush x:Key="CardFill" StartPoint="0%,0%" EndPoint="100%,55%">
+    <GradientStop Offset="0" Color="#F7312435"/>
+    <GradientStop Offset="0.7" Color="#F1271E2C"/>
+    <GradientStop Offset="1" Color="#F035232F"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ActionFill" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#FFBF9A"/>
+    <GradientStop Offset="1" Color="#F69B77"/>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="WindowBackground" Color="#201A2A"/>
+  <SolidColorBrush x:Key="BrandFlame" Color="#FFBA90"/>
+  <SolidColorBrush x:Key="ModelCountIcon" Color="#DBBCCA"/>
+  <SolidColorBrush x:Key="ConnectionPanelFill" Color="#EE27212E"/>
+  <SolidColorBrush x:Key="ModelIconBorder" Color="#996956"/>
+  <SolidColorBrush x:Key="ModelIconStroke" Color="#FFD2AD"/>
+  <SolidColorBrush x:Key="ActionInk" Color="#391E24"/>
+  <SolidColorBrush x:Key="ModelDetailSeparator" Color="#584453"/>
+  <SolidColorBrush x:Key="DialogBackground" Color="#302538"/>
+  <LinearGradientBrush x:Key="WindowGradient" StartPoint="10%,0%" EndPoint="70%,100%">
+    <GradientStop Offset="0" Color="#3D293F"/>
+    <GradientStop Offset=".48" Color="#2A1D31"/>
+    <GradientStop Offset="1" Color="#161521"/>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="WindowGlow" Center="97%,0%" GradientOrigin="97%,0%" RadiusX="79%" RadiusY="83%">
+    <GradientStop Offset="0" Color="#9B4650"/>
+    <GradientStop Offset=".45" Color="#9153344B"/>
+    <GradientStop Offset="1" Color="#00422A4A"/>
+  </RadialGradientBrush>
+  <LinearGradientBrush x:Key="ModelIconFill" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#915650"/>
+    <GradientStop Offset="1" Color="#543241"/>
+  </LinearGradientBrush>
+</ResourceDictionary>

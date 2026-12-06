@@ -1,0 +1,42 @@
+[
+  {
+    "modelId": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K",
+    "format": "GGUF",
+    "key": "stock",
+    "name": "Standard Q6",
+    "sortOrder": 0
+  },
+  {
+    "modelId": "mlx-community/Qwen4-35B-A3B-4bit-text",
+    "format": "MLX",
+    "key": "stock",
+    "name": "Fast 4-bit",
+    "sortOrder": 1,
+    "useModelDirectory": true,
+    "languageOnly": true,
+    "verifyRows": "all",
+    "activations": "auto",
+    "pleMemory": "off"
+  },
+  {
+    "modelId": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K",
+    "format": "GGUF",
+    "key": "prefill",
+    "name": "Experimental Q6 Prefill",
+    "sortOrder": 2
+  },
+  {
+    "modelId": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K",
+    "format": "GGUF",
+    "key": "decode",
+    "name": "Experimental Q6 Decode",
+    "sortOrder": 3
+  },
+  {
+    "modelId": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K",
+    "format": "GGUF",
+    "key": "combined",
+    "name": "Experimental Q6 Combined",
+    "sortOrder": 4
+  }
+]

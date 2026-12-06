@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ignite.Desktop.Views.ModelCard">
+  <Border Classes="panel" x:Name="Frame" Padding="30,25,30,21">
+    <StackPanel>
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+        <Border Width="51" Height="51" CornerRadius="15" BorderBrush="{DynamicResource ModelIconBorder}" Background="{DynamicResource ModelIconFill}" BorderThickness="1">
+          <Path Width="30" Height="29" Stretch="Uniform" Stroke="{DynamicResource ModelIconStroke}" StrokeThickness="1.15" StrokeJoin="Round" Data="M2,10 15,3 28,10 15,17 Z M2,15 15,22 28,15 M2,20 15,27 28,20"/>
+        </Border>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+          <TextBlock x:Name="FamilyName" FontSize="27" FontWeight="SemiBold" LetterSpacing="-1" TextTrimming="CharacterEllipsis"/>
+          <TextBlock x:Name="ModelDetail" Classes="muted" TextWrapping="Wrap"/>
+        </StackPanel>
+        <Border x:Name="Badge" Classes="status" Grid.Column="2" VerticalAlignment="Center" Padding="12,5" CornerRadius="20" BorderThickness="1">
+          <TextBlock x:Name="StateLabel" FontSize="12" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
+        </Border>
+      </Grid>
+      <Border Classes="rule" Margin="0,21,0,15"/>
+      <TextBlock x:Name="ConfigLabel" Classes="field" Text="Configuration" Margin="0,0,0,7"/>
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <ComboBox x:Name="Picker" AutomationProperties.Name="Configuration" SelectionChanged="ProfileChanged"/>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+          <Button x:Name="ActionButton" Classes="launch" Click="Activate">
+            <StackPanel Orientation="Horizontal" Spacing="7">
+              <PathIcon x:Name="ActionIcon" Width="10" Height="10" VerticalAlignment="Center" Foreground="{DynamicResource ActionInk}"/>
+              <TextBlock x:Name="ActionLabel" Foreground="{DynamicResource ActionInk}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="StopButton" Content="Stop" IsVisible="False" Click="Stop"/>
+        </StackPanel>
+      </Grid>
+      <TextBlock x:Name="DetailNotice" Classes="issue" IsVisible="False" Margin="0,9,0,0"/>
+      <Border Classes="rule" Margin="0,17,0,13"/>
+      <Grid ColumnDefinitions="1.15*,1*,1*">
+        <StackPanel Margin="0,0,9,0" Spacing="3"><TextBlock Classes="field" Text="Model build"/><TextBlock x:Name="BuildName" TextWrapping="Wrap" FontSize="14"/></StackPanel>
+        <Border Grid.Column="1" Padding="16,0,9,0" BorderBrush="{DynamicResource ModelDetailSeparator}" BorderThickness="1,0,0,0"><StackPanel Spacing="3"><TextBlock Classes="field" Text="Engine"/><TextBlock x:Name="EngineName" TextWrapping="Wrap" FontSize="14"/></StackPanel></Border>
+        <Border Grid.Column="2" Padding="16,0,0,0" BorderBrush="{DynamicResource ModelDetailSeparator}" BorderThickness="1,0,0,0"><StackPanel Spacing="3"><TextBlock Classes="field" Text="Draft model"/><TextBlock x:Name="DraftName" TextWrapping="Wrap" FontSize="14"/></StackPanel></Border>
+      </Grid>
+      <TextBlock x:Name="BenchmarkLabel" Classes="muted" IsVisible="False" TextWrapping="Wrap" Margin="0,12,0,0"/>
+    </StackPanel>
+  </Border>
+</UserControl>
